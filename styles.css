@@ -5,3 +5,8 @@
 .field-hint{display:block;margin-top:7px;color:#b8aaa0;font-size:9px;line-height:1.6}.booking-form input:focus,.booking-form select:focus,.booking-form textarea:focus{border-bottom-color:#e4c4b1}.booking-form input:invalid:not(:placeholder-shown){border-bottom-color:#d79a87}
 
 .consent{display:flex;align-items:flex-start;gap:10px;font-size:10px;line-height:1.7;color:#c9bdb5}.consent input{width:16px;height:16px;flex:0 0 16px;margin-top:2px;accent-color:#b18e7d}.consent a{color:#fff;text-decoration:underline;text-underline-offset:3px}.booking-form .consent{border:0;padding:0;margin:4px 0 0}.booking-form .consent input{border:0}
+
+.hero-demo-label{display:inline-flex;align-items:center;margin-top:12px;padding:8px 11px;border:1px solid #ffffff80;background:#ffffff16;color:#fff;font-size:8px;letter-spacing:1.8px;backdrop-filter:blur(8px)}
+.service-card:focus-visible,.btn:focus-visible,.header a:focus-visible,.nav a:focus-visible,.mobile-book:focus-visible{outline:2px solid #b18e7d;outline-offset:4px}
+.booking-form input:focus-visible,.booking-form select:focus-visible,.booking-form textarea:focus-visible{outline:1px solid #e4c4b1;outline-offset:4px}
+@media(max-width:650px){.hero-demo-label{margin-top:8px}}
