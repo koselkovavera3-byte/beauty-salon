@@ -99,4 +99,4 @@ form?.addEventListener('submit',async e=>{
   }catch(error){setStatus('Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.');}
   finally{if(submit){submit.disabled=false;submit.innerHTML='Отправить заявку <span>↗</span>';}}
 });
-loadAvailability();
+loadServiceCatalog();
