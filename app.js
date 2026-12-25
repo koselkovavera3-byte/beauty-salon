@@ -32,5 +32,10 @@ function updateStaff(){const service=serviceSelect?.value;const people=DEMO_STAF
 function updateTimes(){const person=DEMO_STAFF.find(p=>p.id===staffSelect?.value);const slots=["10:00","11:30","13:00","15:00","16:30","18:00"];fill(timeSelect,person?"Выберите время":"Сначала выберите мастера",person?slots.map(t=>({value:t,label:t})):[]);timeSelect.disabled=!person;}
 serviceSelect?.addEventListener("change",updateStaff);
 staffSelect?.addEventListener("change",updateTimes);
-document.querySelectorAll("[data-service]").forEach(card=>card.addEventListener("click",()=>{document.querySelector("#booking")?.scrollIntoView({behavior:"smooth",block:"start"});setStatus("Выбрано направление «"+card.dataset.service+"». Уточните конкретную услугу в списке.");}));
+const categoryService={ "Косметология":"face","Волосы":"hair","Ногтевой сервис":"nails","Брови и ресницы":"brows","Массаж и SPA":"spa","Макияж":"makeup" };
+document.querySelectorAll("[data-service]").forEach(card=>card.addEventListener("click",()=>{
+  const target=categoryService[card.dataset.service];
+  document.querySelector("#booking")?.scrollIntoView({behavior:"smooth",block:"start"});
+  if(target&&serviceSelect){serviceSelect.value=target;updateStaff();setStatus("Выбрано направление «"+card.dataset.service+"». Осталось выбрать мастера и время.");}
+}));
 form?.addEventListener("submit",event=>{event.preventDefault();if(!form.reportValidity())return;const service=DEMO_SERVICES.find(s=>s.id===serviceSelect.value);setStatus("✨ Демонстрация: сценарий записи пройден. Заявка не отправлена и персональные данные нигде не сохраняются.");const button=form.querySelector('button[type="submit"]');if(button){button.textContent="Демонстрация пройдена ✓";button.disabled=true;setTimeout(()=>{button.innerHTML='Отправить заявку <span>↗</span>';button.disabled=false;},2600);} });
