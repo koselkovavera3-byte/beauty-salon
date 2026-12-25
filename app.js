@@ -59,7 +59,7 @@ form?.addEventListener('submit',async e=>{
   const data=new FormData(form);
   const name=String(data.get('name')||'').trim();
   const phone=String(data.get('phone')||'').trim();
-  const digits=phone.replace(/\\D/g,'');
+  const digits=phone.replace(/\D/g,'');
   if(digits.length<10){phoneField?.setCustomValidity('Введите корректный номер телефона.');phoneField?.reportValidity();return;}
   if(!staffSelect?.value||!timeSelect?.value){setStatus('Сначала выберите мастера и доступное время.');return;}
   const submit=form.querySelector('button[type="submit"]');if(submit){submit.disabled=true;submit.textContent='Отправляем заявку…';}
