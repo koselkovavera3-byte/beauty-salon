@@ -89,6 +89,8 @@ form?.addEventListener('submit',async e=>{
   const data=new FormData(form);
   const name=String(data.get('name')||'').trim();
   const phone=String(data.get('phone')||'').trim();
+  const consent=data.get('consent')==='on';
+  if(!consent){setStatus('Для отправки заявки необходимо согласие на обработку персональных данных.');return;}
   const digits=phone.replace(/\D/g,'');
   if(digits.length<10){phoneField?.setCustomValidity('Введите корректный номер телефона.');phoneField?.reportValidity();return;}
   if(!staffSelect?.value||!timeSelect?.value){setStatus('Сначала выберите мастера и доступное время.');return;}
@@ -96,7 +98,7 @@ form?.addEventListener('submit',async e=>{
   setStatus('Отправляем заявку на подтверждение…');
   try{
     const response=await fetch(BOOKING_API,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY},body:JSON.stringify({
-      service_id:String(data.get('service')),staff_id:String(data.get('staff')),customer_name:name,customer_phone:phone,
+      service_id:String(data.get('service')),staff_id:String(data.get('staff')),customer_name:name,customer_phone:phone,consent,
       starts_at:String(data.get('time')),customer_comment:String(data.get('message')||'').trim()||null
     })});
     const result=await response.json();
