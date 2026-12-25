@@ -72,7 +72,11 @@ staffSelect?.addEventListener('change',()=>{
   timeSelect.disabled=!(person?.slots?.length);
 });
 document.querySelectorAll('[data-service]').forEach(card=>card.addEventListener('click',()=>{
-  if(serviceSelect){serviceSelect.value=card.dataset.service;serviceSelect.dispatchEvent(new Event('change'));}
+  document.querySelector('#booking')?.scrollIntoView({behavior:'smooth',block:'start'});
+  if(serviceSelect){
+    setStatus('Вы выбрали направление «'+card.dataset.service+'». Теперь выберите конкретную услугу из актуального прайса.');
+    serviceSelect.focus({preventScroll:true});
+  }
 }));
 phoneField?.addEventListener('input',()=>phoneField.setCustomValidity(''));
 
