@@ -10,3 +10,32 @@
 .service-card:focus-visible,.btn:focus-visible,.header a:focus-visible,.nav a:focus-visible,.mobile-book:focus-visible{outline:2px solid #b18e7d;outline-offset:4px}
 .booking-form input:focus-visible,.booking-form select:focus-visible,.booking-form textarea:focus-visible{outline:1px solid #e4c4b1;outline-offset:4px}
 @media(max-width:650px){.hero-demo-label{margin-top:8px}}
+
+
+/* Финальная полировка демо-концепта */
+:root{scroll-padding-top:24px}
+::selection{background:#c7a99a;color:#302a28}
+.nav a{position:relative;padding:8px 0}
+.nav a:after{content:"";position:absolute;left:0;right:100%;bottom:1px;height:1px;background:#a98573;transition:right .25s ease}
+.nav a:hover:after{right:0}
+.hero-photo{will-change:transform}
+.hero-demo-label{box-shadow:0 8px 30px #17110e20}
+.service-card{isolation:isolate}
+.service-card img{display:block}
+.service-card:before{content:"";position:absolute;z-index:1;inset:0;border:1px solid #ffffff24;pointer-events:none;transition:inset .35s ease}
+.service-card:hover:before{inset:12px}
+.service-card:after{z-index:0}
+.service-info{transition:transform .35s ease}
+.service-card:hover .service-info{transform:translateY(-5px)}
+.flow-grid article{transition:background .25s ease,padding .25s ease}
+.flow-grid article:hover{background:#eee7e0;padding-left:14px}
+.faq-list summary{transition:color .2s ease}
+.faq-list summary:hover{color:#a37d6b}
+.booking-form .btn-dark{min-height:54px}
+.booking-form .btn-dark:disabled{opacity:.7;cursor:default}
+.booking-form .form-status:empty{display:none}
+.footer-main .brand{width:max-content}
+@media(min-width:1200px){.hero-content{top:17%}.section-pad{padding-left:max(10%,calc((100vw - 1180px)/2));padding-right:max(10%,calc((100vw - 1180px)/2))}.service-grid{grid-template-columns:1.04fr 1fr}.service-card.tall{height:798px}}
+@media(max-width:850px){.flow-grid article:hover{padding-left:0;background:transparent}}
+@media(max-width:650px){.service-card:before{inset:7px}.service-card:hover:before{inset:7px}.flow-grid article:hover{padding-left:0}.hero-content{top:15%}.hero h1{line-height:1.01}.mobile-book{border:1px solid #ffffff30}}
+@media(prefers-reduced-motion:reduce){.nav a:after,.service-card:before,.service-info,.flow-grid article{transition:none}}
