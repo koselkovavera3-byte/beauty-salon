@@ -37,3 +37,18 @@ HTML5 · CSS3 · Vanilla JavaScript · Google Fonts · Unsplash image URLs
 - Сделано: адаптивная главная, направления услуг, демонстрационные карточки команды, отзывы-заглушки, FAQ, сценарий визита, форма первичной заявки.
 - Частично: форма передаёт текст заявки через Telegram Share, но не бронирует время и не сохраняет контакт в CRM.
 - Не сделано: реальный календарь, CRM/backend, платежи, юридические страницы, реальные цены/адрес/контакты, фотоматериалы салона.
+
+
+## Live booking (Tula)
+
+The booking form is connected to the dedicated Supabase project `beauty-salon` (EU West) through the `salon-booking` Edge Function.
+
+- Salon timezone: `Europe/Moscow`.
+- Availability is calculated from active services, staff-service assignments, weekly working hours, time off, and pending/confirmed bookings.
+- Booking requests are created with status `pending`; the salon must confirm them separately.
+- Customer booking records are not publicly readable. The public website uses the Edge Function; the database service key is never included in the website.
+- The booking calendar remains empty until real services, staff, staff-service assignments, and working hours are entered in Supabase.
+- Configure `salon_settings` only with verified salon policy. Current defaults: 2-hour notice and 60-day booking horizon.
+- Do not publish demo staff, prices, opening hours, or testimonials as real business facts.
+
+Before launch, add the salon's real service catalogue and staff schedules, test successful and conflicting booking attempts, configure admin notifications/confirmation, and complete legal owner/contact details in `privacy.html`.
