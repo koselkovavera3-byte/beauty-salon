@@ -20,6 +20,29 @@ function setStatus(message){if(status)status.textContent=message;}
 function resetOptions(select,placeholder){if(!select)return;select.innerHTML='';const option=document.createElement('option');option.value='';option.textContent=placeholder;select.append(option);}
 function todayTula(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v=Object.fromEntries(parts.map(p=>[p.type,p.value]));return v.year+'-'+v.month+'-'+v.day;}
 if(dateField){dateField.min=todayTula();dateField.value=todayTula();}
+async function loadServiceCatalog(){
+  resetOptions(serviceSelect,'Загрузка услуг…');
+  serviceSelect.disabled=true;
+  try{
+    const response=await fetch(BOOKING_API+'?catalog=1',{headers:{apikey:SUPABASE_KEY}});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'CATALOG_LOOKUP_FAILED');
+    resetOptions(serviceSelect,data.services?.length?'Выберите услугу':'Каталог пока не заполнен');
+    for(const service of data.services||[]){
+      const option=document.createElement('option');
+      option.value=service.id;
+      const duration=service.duration_minutes+' мин.';
+      const price=service.price===null?'':' · '+new Intl.NumberFormat('ru-RU').format(Number(service.price))+' ₽';
+      option.textContent=service.name+' · '+duration+price;
+      serviceSelect.append(option);
+    }
+    serviceSelect.disabled=!(data.services?.length);
+    if(!data.services?.length)setStatus('Салон ещё не добавил услуги. После заполнения каталога здесь появится онлайн-запись.');
+  }catch(error){
+    resetOptions(serviceSelect,'Не удалось загрузить каталог');
+    setStatus('Не удалось загрузить услуги. Попробуйте обновить страницу.');
+  }
+}
 async function loadAvailability(){
   resetOptions(staffSelect,'Загрузка мастеров…');resetOptions(timeSelect,'Сначала выберите мастера');
   staffSelect.disabled=true;timeSelect.disabled=true;
@@ -72,7 +95,7 @@ form?.addEventListener('submit',async e=>{
     const result=await response.json();
     if(!response.ok){if(result.error==='SLOT_ALREADY_TAKEN'||result.error==='STAFF_NOT_AVAILABLE'){setStatus('Это время уже заняли. Обновляем свободные окна…');await loadAvailability();return;}throw new Error(result.error||'BOOKING_REQUEST_FAILED');}
     setStatus('Заявка принята! Номер: '+result.booking_id+'. Администратор свяжется с вами для подтверждения визита.');
-    form.reset();dateField.value=todayTula();await loadAvailability();
+    form.reset();dateField.value=todayTula();await loadServiceCatalog();
   }catch(error){setStatus('Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.');}
   finally{if(submit){submit.disabled=false;submit.innerHTML='Отправить заявку <span>↗</span>';}}
 });
