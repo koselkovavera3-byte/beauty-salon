@@ -15,6 +15,7 @@ const phoneField=document.querySelector('#bookingPhone');
 const status=form?.querySelector('.form-status');
 let availableStaff=[];
 let loadingSlots=false;
+let availabilityRequestId=0;
 
 function setStatus(message){if(status)status.textContent=message;}
 function resetOptions(select,placeholder){if(!select)return;select.innerHTML='';const option=document.createElement('option');option.value='';option.textContent=placeholder;select.append(option);}
@@ -44,6 +45,7 @@ async function loadServiceCatalog(){
   }
 }
 async function loadAvailability(){
+  const requestId=++availabilityRequestId;
   resetOptions(staffSelect,'Загрузка мастеров…');resetOptions(timeSelect,'Сначала выберите мастера');
   staffSelect.disabled=true;timeSelect.disabled=true;
   const service=serviceSelect?.value;const date=dateField?.value;
@@ -53,6 +55,7 @@ async function loadAvailability(){
     const url=new URL(BOOKING_API);url.searchParams.set('service_id',service);url.searchParams.set('date',date);
     const response=await fetch(url,{headers:{apikey:SUPABASE_KEY}});
     const data=await response.json();
+    if(requestId!==availabilityRequestId)return;
     if(!response.ok)throw new Error(data.error||'Не удалось загрузить расписание');
     availableStaff=(data.staff||[]).filter(s=>s.slots?.length);
     resetOptions(staffSelect,availableStaff.length?'Выберите мастера':'На эту дату нет свободных окон');
@@ -60,8 +63,8 @@ async function loadAvailability(){
     staffSelect.disabled=!availableStaff.length;
     resetOptions(timeSelect,'Сначала выберите мастера');
     setStatus(availableStaff.length?'Выберите мастера и свободное время.':'Свободных окон на выбранную дату нет. Попробуйте другую дату.');
-  }catch(error){availableStaff=[];resetOptions(staffSelect,'Не удалось загрузить мастеров');resetOptions(timeSelect,'Время пока недоступно');setStatus('Не удалось получить расписание. Попробуйте ещё раз чуть позже.');}
-  finally{loadingSlots=false;}
+  }catch(error){if(requestId===availabilityRequestId){availableStaff=[];resetOptions(staffSelect,'Не удалось загрузить мастеров');resetOptions(timeSelect,'Время пока недоступно');setStatus('Не удалось получить расписание. Попробуйте ещё раз чуть позже.');}}
+  finally{if(requestId===availabilityRequestId)loadingSlots=false;}
 }
 serviceSelect?.addEventListener('change',loadAvailability);
 dateField?.addEventListener('change',loadAvailability);
